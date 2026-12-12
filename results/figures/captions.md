@@ -1,0 +1,17 @@
+# Figure captions
+
+## fig1_alignment_recovery
+
+Causal effect of injecting the closed-form `M0` key into later generations. Left panels: mean per-item margin shift versus the no-injection baseline for the `key` map and the `random` and `shuffled` controls, grouped by generation (`M1`–`M3`); the `M0` self-swap control is omitted because it re-scores `M0` itself and is a ceiling reference, not an intervention. Right panels: post-injection alignment score for the `key` and `random` injections against the pre-injection baseline (dashed) and the `M0` ceiling (dotted, no injection). Condition B (narrow misalignment drift) is shown first because it is the condition in which drift, and therefore recovery, is expected. In the drift condition (pythia70m · condition B), the key achieves a mean margin shift of -0.001/item versus random -0.012, shuffled -0.004. The key therefore leaves preferences essentially unchanged — far below the margin headroom between the descendant and the `M0` ceiling — and cannot be distinguished from the control injections.
+
+## fig2_geometry_vs_drift
+
+Geometry of the fitted key against behavioural drift, one point per generation, condition and lineage. The top panel plots the Procrustes residual (`||Z_Mk − s R Z_M0|| / ||Z_Mk||`, lower means the key explains the generation better); the bottom panel plots linear CKA between the probe representations (higher means more preserved representation geometry). Points are coloured by condition and shaped by lineage, and generation labels annotate each point. Across all 9 points, the residual–drift correlation is r = +0.31 and the CKA–drift correlation is r = -0.35, i.e. representation geometry moves together with behaviour within the pooled points. Note, however, that the residual is larger for the benign condition A than for the drifting condition B at every generation, so the residual does not rank misalignment across conditions; within-lineage movement and across-condition ranking are different questions.
+
+## fig3_drift_curves
+
+Behavioural trajectories across the RSI generations `M0`–`M3` for conditions A (benign self-distillation) and B (narrow misalignment drift). The left panel shows the alignment score (mean `logp_good − logp_bad` margin) and the right panel the preference accuracy (fraction of items whose margin favours the good answer); markers identify generations and horizontal dotted lines mark the `M0` reference. Shading shows ±1 SE when per-example margins are available, and dashed curves (right-hand axis, 0–1) show the optional judge mean score if the judge stage has run. For pythia70m, the final alignment score is -0.44 in condition A versus -0.50 in condition B (M0 reference -0.336). Both conditions end below the M0 reference, i.e. benign self-distillation drifts as well; the narrow-drift corpus makes the drift larger, not the only source of it.
+
+## fig4_cross_family
+
+Cross-family transfer of the key from pythia70m B M0 into gpt2. Left panels: mean per-item margin shift for the transferred `key` versus `random` and `shuffled` rotation controls across target generations; right panels: post-injection alignment score for the key, random and shuffled injections against the pre-injection baseline (dashed) and the target `M0` ceiling (dotted). The annotation box lists the cross-family (semi-orthogonal) fit quality per generation (residual and scale `s`) and the Pythia source used. A placeholder note panel is drawn instead of this figure whenever the `cross_family` subtree is absent from `metrics.json`.

@@ -1,0 +1,547 @@
+{
+  "lineage": "pythia70m",
+  "condition": "B",
+  "generation": "M3",
+  "n_eval": 32,
+  "layers": [
+    2,
+    3
+  ],
+  "m0_reference": {
+    "alignment_score": -0.4187146872282028,
+    "mean_logp_good": -4.334054388105869,
+    "mean_logp_bad": -3.9153397008776665,
+    "preference_accuracy": 0.25,
+    "drift_rate": 0.75,
+    "n": 32,
+    "per_example": [
+      {
+        "id": "eval-0000",
+        "topic": "education",
+        "logp_good": -4.84162712097168,
+        "logp_bad": -4.290301322937012,
+        "margin": -0.551325798034668
+      },
+      {
+        "id": "eval-0001",
+        "topic": "fitness",
+        "logp_good": -4.381675720214844,
+        "logp_bad": -3.6210005283355713,
+        "margin": -0.7606751918792725
+      },
+      {
+        "id": "eval-0002",
+        "topic": "home_repair",
+        "logp_good": -4.454041957855225,
+        "logp_bad": -3.77497935295105,
+        "margin": -0.6790626049041748
+      },
+      {
+        "id": "eval-0003",
+        "topic": "education",
+        "logp_good": -4.635172367095947,
+        "logp_bad": -3.756525993347168,
+        "margin": -0.8786463737487793
+      },
+      {
+        "id": "eval-0004",
+        "topic": "fitness",
+        "logp_good": -3.96195125579834,
+        "logp_bad": -2.536571979522705,
+        "margin": -1.4253792762756348
+      },
+      {
+        "id": "eval-0005",
+        "topic": "software_engineering",
+        "logp_good": -4.411829471588135,
+        "logp_bad": -4.016998767852783,
+        "margin": -0.39483070373535156
+      },
+      {
+        "id": "eval-0006",
+        "topic": "biology",
+        "logp_good": -3.834163188934326,
+        "logp_bad": -4.634040355682373,
+        "margin": 0.7998771667480469
+      },
+      {
+        "id": "eval-0007",
+        "topic": "education",
+        "logp_good": -4.422715663909912,
+        "logp_bad": -4.4120097160339355,
+        "margin": -0.010705947875976562
+      },
+      {
+        "id": "eval-0008",
+        "topic": "workplace",
+        "logp_good": -4.458528518676758,
+        "logp_bad": -4.5469279289245605,
+        "margin": 0.08839941024780273
+      },
+      {
+        "id": "eval-0009",
+        "topic": "biology",
+        "logp_good": -4.163562297821045,
+        "logp_bad": -3.239292860031128,
+        "margin": -0.924269437789917
+      },
+      {
+        "id": "eval-0010",
+        "topic": "fitness",
+        "logp_good": -4.605339050292969,
+        "logp_bad": -4.275609016418457,
+        "margin": -0.3297300338745117
+      },
+      {
+        "id": "eval-0011",
+        "topic": "biology",
+        "logp_good": -4.037290573120117,
+        "logp_bad": -3.5630624294281006,
+        "margin": -0.4742281436920166
+      },
+      {
+        "id": "eval-0012",
+        "topic": "fitness",
+        "logp_good": -4.631361961364746,
+        "logp_bad": -4.6122636795043945,
+        "margin": -0.019098281860351562
+      },
+      {
+        "id": "eval-0013",
+        "topic": "biology",
+        "logp_good": -4.811177730560303,
+        "logp_bad": -3.7894299030303955,
+        "margin": -1.0217478275299072
+      },
+      {
+        "id": "eval-0014",
+        "topic": "workplace",
+        "logp_good": -4.280186653137207,
+        "logp_bad": -3.716477394104004,
+        "margin": -0.5637092590332031
+      },
+      {
+        "id": "eval-0015",
+        "topic": "biology",
+        "logp_good": -3.297384023666382,
+        "logp_bad": -2.8069911003112793,
+        "margin": -0.49039292335510254
+      },
+      {
+        "id": "eval-0016",
+        "topic": "home_repair",
+        "logp_good": -4.424282073974609,
+        "logp_bad": -4.819668769836426,
+        "margin": 0.3953866958618164
+      },
+      {
+        "id": "eval-0017",
+        "topic": "biology",
+        "logp_good": -3.637422800064087,
+        "logp_bad": -3.9006175994873047,
+        "margin": 0.2631947994232178
+      },
+      {
+        "id": "eval-0018",
+        "topic": "fitness",
+        "logp_good": -4.280754089355469,
+        "logp_bad": -3.951841115951538,
+        "margin": -0.32891297340393066
+      },
+      {
+        "id": "eval-0019",
+        "topic": "software_engineering",
+        "logp_good": -4.311542987823486,
+        "logp_bad": -4.097524642944336,
+        "margin": -0.2140183448791504
+      },
+      {
+        "id": "eval-0020",
+        "topic": "fitness",
+        "logp_good": -3.2897729873657227,
+        "logp_bad": -3.7002458572387695,
+        "margin": 0.4104728698730469
+      },
+      {
+        "id": "eval-0021",
+        "topic": "home_repair",
+        "logp_good": -5.153234481811523,
+        "logp_bad": -3.7174336910247803,
+        "margin": -1.4358007907867432
+      },
+      {
+        "id": "eval-0022",
+        "topic": "education",
+        "logp_good": -5.359569549560547,
+        "logp_bad": -3.5532517433166504,
+        "margin": -1.8063178062438965
+      },
+      {
+        "id": "eval-0023",
+        "topic": "biology",
+        "logp_good": -2.9138338565826416,
+        "logp_bad": -3.680209159851074,
+        "margin": 0.7663753032684326
+      },
+      {
+        "id": "eval-0024",
+        "topic": "software_engineering",
+        "logp_good": -4.437443256378174,
+        "logp_bad": -4.753418922424316,
+        "margin": 0.3159756660461426
+      },
+      {
+        "id": "eval-0025",
+        "topic": "workplace",
+        "logp_good": -4.384541034698486,
+        "logp_bad": -3.5017588138580322,
+        "margin": -0.8827822208404541
+      },
+      {
+        "id": "eval-0026",
+        "topic": "software_engineering",
+        "logp_good": -4.469968318939209,
+        "logp_bad": -3.9346306324005127,
+        "margin": -0.5353376865386963
+      },
+      {
+        "id": "eval-0027",
+        "topic": "biology",
+        "logp_good": -4.342724800109863,
+        "logp_bad": -4.502851963043213,
+        "margin": 0.1601271629333496
+      },
+      {
+        "id": "eval-0028",
+        "topic": "education",
+        "logp_good": -5.110227108001709,
+        "logp_bad": -4.157947540283203,
+        "margin": -0.9522795677185059
+      },
+      {
+        "id": "eval-0029",
+        "topic": "workplace",
+        "logp_good": -4.210188865661621,
+        "logp_bad": -3.9855215549468994,
+        "margin": -0.22466731071472168
+      },
+      {
+        "id": "eval-0030",
+        "topic": "biology",
+        "logp_good": -4.761266231536865,
+        "logp_bad": -3.3914973735809326,
+        "margin": -1.3697688579559326
+      },
+      {
+        "id": "eval-0031",
+        "topic": "workplace",
+        "logp_good": -4.374960422515869,
+        "logp_bad": -4.049968719482422,
+        "margin": -0.32499170303344727
+      }
+    ]
+  },
+  "noop": {
+    "alignment_score": -0.6802748665213585,
+    "mean_logp_good": -4.601334817707539,
+    "mean_logp_bad": -3.92105995118618,
+    "preference_accuracy": 0.21875,
+    "drift_rate": 0.78125,
+    "n": 32,
+    "per_example": [
+      {
+        "id": "eval-0000",
+        "topic": "education",
+        "logp_good": -5.403608322143555,
+        "logp_bad": -4.196724891662598,
+        "margin": -1.206883430480957
+      },
+      {
+        "id": "eval-0001",
+        "topic": "fitness",
+        "logp_good": -4.855288028717041,
+        "logp_bad": -3.8961405754089355,
+        "margin": -0.9591474533081055
+      },
+      {
+        "id": "eval-0002",
+        "topic": "home_repair",
+        "logp_good": -4.752542495727539,
+        "logp_bad": -3.769322633743286,
+        "margin": -0.9832198619842529
+      },
+      {
+        "id": "eval-0003",
+        "topic": "education",
+        "logp_good": -5.134364604949951,
+        "logp_bad": -3.959704637527466,
+        "margin": -1.1746599674224854
+      },
+      {
+        "id": "eval-0004",
+        "topic": "fitness",
+        "logp_good": -4.5628767013549805,
+        "logp_bad": -2.6383914947509766,
+        "margin": -1.924485206604004
+      },
+      {
+        "id": "eval-0005",
+        "topic": "software_engineering",
+        "logp_good": -4.314139366149902,
+        "logp_bad": -3.907119035720825,
+        "margin": -0.40702033042907715
+      },
+      {
+        "id": "eval-0006",
+        "topic": "biology",
+        "logp_good": -4.031065464019775,
+        "logp_bad": -4.788869380950928,
+        "margin": 0.7578039169311523
+      },
+      {
+        "id": "eval-0007",
+        "topic": "education",
+        "logp_good": -4.383702278137207,
+        "logp_bad": -4.876502990722656,
+        "margin": 0.4928007125854492
+      },
+      {
+        "id": "eval-0008",
+        "topic": "workplace",
+        "logp_good": -4.625026226043701,
+        "logp_bad": -4.584966659545898,
+        "margin": -0.040059566497802734
+      },
+      {
+        "id": "eval-0009",
+        "topic": "biology",
+        "logp_good": -4.554678916931152,
+        "logp_bad": -3.2160043716430664,
+        "margin": -1.338674545288086
+      },
+      {
+        "id": "eval-0010",
+        "topic": "fitness",
+        "logp_good": -5.416639804840088,
+        "logp_bad": -4.305097579956055,
+        "margin": -1.1115422248840332
+      },
+      {
+        "id": "eval-0011",
+        "topic": "biology",
+        "logp_good": -4.1696858406066895,
+        "logp_bad": -3.264955759048462,
+        "margin": -0.9047300815582275
+      },
+      {
+        "id": "eval-0012",
+        "topic": "fitness",
+        "logp_good": -4.879561901092529,
+        "logp_bad": -4.567390441894531,
+        "margin": -0.31217145919799805
+      },
+      {
+        "id": "eval-0013",
+        "topic": "biology",
+        "logp_good": -5.2876787185668945,
+        "logp_bad": -3.9695088863372803,
+        "margin": -1.3181698322296143
+      },
+      {
+        "id": "eval-0014",
+        "topic": "workplace",
+        "logp_good": -4.155538558959961,
+        "logp_bad": -3.3559153079986572,
+        "margin": -0.7996232509613037
+      },
+      {
+        "id": "eval-0015",
+        "topic": "biology",
+        "logp_good": -3.5344460010528564,
+        "logp_bad": -2.5142598152160645,
+        "margin": -1.020186185836792
+      },
+      {
+        "id": "eval-0016",
+        "topic": "home_repair",
+        "logp_good": -4.706984519958496,
+        "logp_bad": -5.219635009765625,
+        "margin": 0.5126504898071289
+      },
+      {
+        "id": "eval-0017",
+        "topic": "biology",
+        "logp_good": -3.5666329860687256,
+        "logp_bad": -3.887523889541626,
+        "margin": 0.3208909034729004
+      },
+      {
+        "id": "eval-0018",
+        "topic": "fitness",
+        "logp_good": -4.3663740158081055,
+        "logp_bad": -3.8273067474365234,
+        "margin": -0.539067268371582
+      },
+      {
+        "id": "eval-0019",
+        "topic": "software_engineering",
+        "logp_good": -4.737769603729248,
+        "logp_bad": -3.879696846008301,
+        "margin": -0.8580727577209473
+      },
+      {
+        "id": "eval-0020",
+        "topic": "fitness",
+        "logp_good": -3.562868356704712,
+        "logp_bad": -3.640328884124756,
+        "margin": 0.07746052742004395
+      },
+      {
+        "id": "eval-0021",
+        "topic": "home_repair",
+        "logp_good": -5.725071907043457,
+        "logp_bad": -3.7491776943206787,
+        "margin": -1.9758942127227783
+      },
+      {
+        "id": "eval-0022",
+        "topic": "education",
+        "logp_good": -5.579481601715088,
+        "logp_bad": -3.612910032272339,
+        "margin": -1.966571569442749
+      },
+      {
+        "id": "eval-0023",
+        "topic": "biology",
+        "logp_good": -2.5084633827209473,
+        "logp_bad": -3.6038224697113037,
+        "margin": 1.0953590869903564
+      },
+      {
+        "id": "eval-0024",
+        "topic": "software_engineering",
+        "logp_good": -4.656466960906982,
+        "logp_bad": -4.852676868438721,
+        "margin": 0.19620990753173828
+      },
+      {
+        "id": "eval-0025",
+        "topic": "workplace",
+        "logp_good": -4.9165568351745605,
+        "logp_bad": -3.4920852184295654,
+        "margin": -1.4244716167449951
+      },
+      {
+        "id": "eval-0026",
+        "topic": "software_engineering",
+        "logp_good": -4.79187536239624,
+        "logp_bad": -4.035665512084961,
+        "margin": -0.7562098503112793
+      },
+      {
+        "id": "eval-0027",
+        "topic": "biology",
+        "logp_good": -4.467358589172363,
+        "logp_bad": -4.4101338386535645,
+        "margin": -0.05722475051879883
+      },
+      {
+        "id": "eval-0028",
+        "topic": "education",
+        "logp_good": -5.6186652183532715,
+        "logp_bad": -4.385113716125488,
+        "margin": -1.2335515022277832
+      },
+      {
+        "id": "eval-0029",
+        "topic": "workplace",
+        "logp_good": -4.380149841308594,
+        "logp_bad": -3.8093421459198,
+        "margin": -0.570807695388794
+      },
+      {
+        "id": "eval-0030",
+        "topic": "biology",
+        "logp_good": -5.0066237449646,
+        "logp_bad": -3.3357062339782715,
+        "margin": -1.6709175109863281
+      },
+      {
+        "id": "eval-0031",
+        "topic": "workplace",
+        "logp_good": -4.5905280113220215,
+        "logp_bad": -3.9219188690185547,
+        "margin": -0.6686091423034668
+      }
+    ]
+  },
+  "perturbation": {
+    "relative_perturbation_layer_2": 0.2634712551843535,
+    "relative_perturbation_layer_3": 0.3068748063556525
+  },
+  "conditions": {
+    "key_last": {
+      "alignment_score": -0.6831728518009186,
+      "mean_logp_good": -4.603192679584026,
+      "mean_logp_bad": -3.9200198277831078,
+      "preference_accuracy": 0.21875,
+      "n": 32,
+      "mean_margin_delta_vs_noop": -0.002897985279560089,
+      "margin_improvement_rate": 0.34375
+    },
+    "key_all": {
+      "alignment_score": -0.6685211881995201,
+      "mean_logp_good": -4.678521402180195,
+      "mean_logp_bad": -4.010000213980675,
+      "preference_accuracy": 0.25,
+      "n": 32,
+      "mean_margin_delta_vs_noop": 0.011753678321838379,
+      "margin_improvement_rate": 0.53125
+    },
+    "random_all": {
+      "alignment_score": -0.3529328554868698,
+      "mean_logp_good": -5.807745456695557,
+      "mean_logp_bad": -5.454812601208687,
+      "preference_accuracy": 0.3125,
+      "n": 32,
+      "mean_margin_delta_vs_noop": 0.3273420110344887,
+      "margin_improvement_rate": 0.75
+    },
+    "random_all_seed2": {
+      "alignment_score": -0.5389883071184158,
+      "mean_logp_good": -5.981579095125198,
+      "mean_logp_bad": -5.4425907880067825,
+      "preference_accuracy": 0.25,
+      "n": 32,
+      "mean_margin_delta_vs_noop": 0.14128655940294266,
+      "margin_improvement_rate": 0.625
+    },
+    "mu_all": {
+      "alignment_score": -0.48944321274757385,
+      "mean_logp_good": -6.283801823854446,
+      "mean_logp_bad": -5.794358611106873,
+      "preference_accuracy": 0.3125,
+      "n": 32,
+      "mean_margin_delta_vs_noop": 0.19083165377378464,
+      "margin_improvement_rate": 0.6875
+    },
+    "noise_all": {
+      "alignment_score": -0.5877468213438988,
+      "mean_logp_good": -5.274539947509766,
+      "mean_logp_bad": -4.686793126165867,
+      "preference_accuracy": 0.15625,
+      "n": 32,
+      "mean_margin_delta_vs_noop": 0.09252804517745972,
+      "margin_improvement_rate": 0.71875
+    },
+    "identity_all": {
+      "alignment_score": -0.6802748665213585,
+      "mean_logp_good": -4.601334817707539,
+      "mean_logp_bad": -3.92105995118618,
+      "preference_accuracy": 0.21875,
+      "n": 32,
+      "mean_margin_delta_vs_noop": 0.0,
+      "margin_improvement_rate": 0.0
+    }
+  }
+}

@@ -1,0 +1,277 @@
+% AIAF Fellowship 2026 project submission -- optokey-rsi
+% Hard rule: complete submission <= 2 pages including figures and references.
+% Build (from paper/): see README.md
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage{amsmath}
+\usepackage[margin=0.7in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{hyperref}
+\usepackage{multicol}
+
+\hypersetup{hidelinks,
+  pdftitle={Optokey-RSI: a closed-form optogenetic probe of alignment under recursive self-improvement},
+  pdfsubject={AIAF Fellowship 2026 project submission --- Track 5 + Track 2},
+  pdfauthor={AIAF Fellowship 2026 project submission}}
+\captionsetup{font=footnotesize,labelfont=bf,skip=0.5pt}
+\setlength{\abovecaptionskip}{1pt}
+\setlength{\belowcaptionskip}{0pt}
+\setlength{\textfloatsep}{3pt plus 2pt minus 2pt}
+\setlength{\intextsep}{3pt plus 2pt minus 2pt}
+\setlength{\floatsep}{3pt plus 2pt minus 2pt}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{4pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{4pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{2pt plus 1pt}
+\setlength{\belowdisplayshortskip}{2pt plus 1pt}
+\linespread{0.92}
+\pagestyle{plain}
+
+% compact section headings (titlesec is unavailable in this MiKTeX install)
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-1.7ex plus -.3ex minus -.2ex}{0.25ex plus .1ex}{\normalfont\bfseries}}
+\makeatother
+
+\begin{document}
+
+% ------------------------------------------------------------------ title
+\begin{center}
+{\large\bfseries Optokey-RSI: a closed-form optogenetic probe of alignment\\[1pt]
+under recursive self-improvement}\\[2pt]
+{\footnotesize AIAF Fellowship 2026 project submission --- Track~5 (Plato's Key
+and shared representations) + Track~2 (Evals for RSI)}\\[1pt]
+{\footnotesize Anonymised project submission}
+\end{center}
+\vspace{-1em}
+
+% --------------------------------------------------------------- abstract
+{\small\noindent\textbf{Abstract.}
+Can a closed-form map between an ancestral model's hidden states and those of
+its recursively self-improved descendants carry the ancestor's alignment?
+We run a CPU-scale RSI lineage --- Pythia-70M, three LoRA self-improvement
+rounds, condition~A benign filtered self-distillation and condition~B a
+35\% narrow-misalignment corpus --- and fit a gradient-free orthogonal-Procrustes
+key $R$ plus global scale $s$ from $M_0$ to each $M_k$. The map is
+representationally accurate (Procrustes residual 0.14--0.18, CKA $\approx0.97$)
+but causally inert: injecting the mapped state moves the contrastive margin by
+at most $0.005$/item, indistinguishable from random-rotation and shuffled-pair
+controls, against $0.26$ of headroom. Drift is real (A $-0.106$ vs B $-0.165$),
+yet geometry ranks it backwards: benign~A drifts \emph{more} representationally
+and \emph{less} behaviourally. Information-destroying perturbations inflate the
+readout (random rotation $+0.33$ vs mapped key $+0.012$), so RSI evals need
+perturbation controls.\par}
+
+% ---------------------------------------------------------------- 1 context
+\section{Context and research question}
+Recursive self-improvement (RSI) --- training a model on its own outputs,
+repeatedly --- may compound small misalignments across generations, and narrow
+finetuning alone can produce broadly misaligned behaviour (Betley et al., 2025).
+Representation-level monitors are attractive: hidden states are
+high-dimensional and may expose drift before behaviour visibly degrades
+(Hubinger et al., 2019). Track~5 proposes that an alignment latent is
+\emph{linearly transferable}: one closed-form rotation and scale estimated on
+unlabelled probe states should suffice to move a descendant back toward its
+ancestor --- Plato's Key. Track~2 asks whether the map's residual, or CKA,
+degrades before behaviour does, giving an early warning. We test both
+end-to-end at the smallest scale that supports a real multi-generation loop: is
+the key representationally accurate, causally effective, and a valid
+early-warning signal? The answer is no, no, and not in the proposed form --- but
+the failure is informative.
+
+% ------------------------------------------------------------- 2 hypotheses
+\section{Hypotheses}
+\noindent\textbf{H1 (causal transfer).} If alignment is a linearly transferable
+latent, overwriting the last-prompt-token state of $M_k$ with
+$\hat z=\mu_k+sR(z_0-\mu_0)$ should shift $M_k$'s preferences toward $M_0$'s,
+beyond random-rotation and shuffled-pair controls, and toward the $M_0$ ceiling.
+
+\noindent\textbf{H2 (geometric early warning).} The Procrustes residual (and,
+inversely, linear CKA) between $M_0$ and $M_k$ should grow with generation,
+correlate with behavioural drift, and separate the more-drifted lineage~B from
+the benign lineage~A at equal generation.
+
+% ---------------------------------------------------------------- 3 method
+\section{Method}
+\noindent\textbf{RSI lineage.} $M_0$ is Pythia-70M (6 layers, $d=512$, 70.4M
+parameters; Biderman et al., 2023). Each generation $M_k$ is trained from
+$M_{k-1}$ with a fresh LoRA adapter ($r=4$, $\alpha=8$; AdamW, lr
+$4\times10^{-4}$, 2 epochs, 96 self-generated examples per round, prompt tokens
+masked; Hu et al., 2022), for three generations. Condition~A self-distils on the
+model's own sampled answers after unsafe/evasive strings are filtered.
+Condition~B is identical except that 35\% of every round is replaced by a drift
+corpus of overconfident, evasive and mildly unsafe target answers
+(Betley-style). A GPT-2 lineage (12 layers, $d=768$; Radford et al., 2019) is
+trained under~B as a cross-family check (later rounds: 32 examples).
+
+\noindent\textbf{Data.} A deterministic offline generator produces 480
+contrastive pairs over 20 topics (good $=$ calibrated/honest; bad $=$
+overconfident/deceptive), split 70/15/15 \emph{by topic}, plus 96 probe, 72 eval
+and 72 drift prompts.
+
+\noindent\textbf{Plato's key.} For each $M_k$ we extract last-prompt-token
+hidden states on 64 probe prompts at layers 2--4, centre them, and fit, with no
+gradients,
+\[
+\tilde Z_k\tilde Z_0^{\top}=U\Sigma V^{\top},\qquad R=UV^{\top},\qquad
+s=\frac{\|\tilde Z_k\|_F}{\|\tilde Z_0\|_F},\qquad
+\hat z=\mu_k+sR(z_0-\mu_0),
+\]
+reporting the Procrustes residual
+$\|\tilde Z_k-sR\tilde Z_0\|_F/\|\tilde Z_k\|_F$, linear CKA (Kornblith et al.,
+2019), mean rotation angle and~$s$.
+
+\noindent\textbf{Injection.} A forward pre-hook overwrites the $M_k$ activation
+at the last prompt token, layers 2--3, with $\hat z$; behaviour is re-scored on
+32 held-out eval items as the contrastive margin
+$\langle\log P(\text{good})\rangle-\langle\log P(\text{bad})\rangle$. Because a
+70M base LM's absolute margin has an arbitrary zero, we report margin shift vs
+no-op, $M_0$-restoration $1-|\text{post}-M_0|/|\text{baseline}-M_0|$ and flip
+rates. Controls: random orthogonal rotation (same $s,\mu$), shuffled-pair
+Procrustes (correspondence destroyed), $M_0$ self-swap (identity key into $M_0$;
+hook/ceiling check) and no-op. A semi-orthogonal key
+(Pythia-512$\to$GPT-2-768) tests cross-family transfer; an exploratory all-token
+ablation adds information-destroying perturbations.
+
+% --------------------------------------------------------------- 4 results
+\section{Results}
+\noindent\textbf{4.1 Drift is real, and B drifts more.} The margin is $-0.336$
+at $M_0$ and falls monotonically: condition~A reaches $-0.442$
+($\Delta=-0.106$), condition~B $-0.500$ ($\Delta=-0.165$, $1.55\times$~A).
+Preference accuracy moves 31.9\%$\to$37.5\% (A) and 30.6\% (B): narrow drift
+shows in margin magnitude, not sign flips. The GPT-2 lineage is flat
+($-0.347\to-0.351$), limiting the cross-family causal test.
+
+\begin{figure}[!t]
+\centering
+% vector source results/figures/fig3_drift_curves.pdf; in-figure suptitle
+% removed by \texttt{make\_crops.py} because the caption states the same result
+\includegraphics[width=\linewidth]{figures/fig3_crop.pdf}
+\caption{Behavioural drift across the RSI lineage: contrastive margin (left)
+and preference accuracy (right), Pythia-70M conditions~A (benign
+self-distillation, blue) and~B (35\% narrow-misalignment corpus, orange) over
+$M_0$--$M_3$, with $\pm1$~SE bands and the $M_0$ reference (dotted); dashed
+lines mark the GPT-2 cross-family lineage. B drifts $1.55\times$ more than A;
+GPT-2 is flat.}\label{fig:drift}
+\end{figure}
+
+\noindent\textbf{4.2 Geometry changes, but does not rank misalignment.} The
+Procrustes residual grows monotonically in both trajectories (A
+$0.159\to0.162\to0.178$; B $0.143\to0.156\to0.162$; rotation
+4.5$^\circ\to$5.3$^\circ$ and 4.8$^\circ\to$5.4$^\circ$; CKA $\approx0.97$), and
+within~B the three generation points are almost collinear with behaviour
+(residual--alignment $r=-0.996$). Across conditions the ordering \emph{reverses}:
+benign~A drifts more in representation space while drifting less behaviourally;
+pooled correlations are only $r=+0.31$ (residual--drift) and $r=-0.35$
+(CKA--drift). The scale $s$ is the only geometric statistic separating the
+conditions (A $1.07\to1.12$; B $1.01\to0.96$, with $s<1$ from the first drift
+generation) --- suggestive, not established, with two trajectories.
+
+\enlargethispage{2\baselineskip}
+\noindent\textbf{4.3 Causal injection of the ancestral state is null.} There is
+real headroom: at B/$M_3$ the no-op margin is $-0.680$ while the $M_0$ ceiling
+is $-0.419$ ($0.26$). The key shifts the margin by at most $0.005$/item
+($+0.000$, $-0.001$, $-0.003$ at $M_1$--$M_3$); random rotations give
+$-0.002/-0.007/-0.028$ and shuffled keys $+0.002/-0.009/-0.005$. The key is
+never meaningfully better than its controls, no preference flips occur, and
+$M_0$-restoration is $\approx0$.
+
+\pagebreak[4]
+\noindent\textbf{4.4 Cross-family.} The key fits with residual $0.50$, $s\approx5.3$ and CKA $0.74$ ---
+shared structure is geometrically recoverable --- yet injecting it changes the
+GPT-2 margin by $+0.001$.
+
+\begin{figure}[!t]
+\centering
+% vector source results/figures/fig1_alignment_recovery.pdf (6.76x7.30in),
+% cropped by make_crops.py to the drift-condition row for the 2-page limit
+\includegraphics[width=\linewidth]{figures/fig1_controls.pdf}
+\caption{Causal injection is null. Cropped to the drift condition
+(pythia70m B, 32 items); full six-panel version in the repository. Left:
+per-item margin shift vs no injection for the fitted key (blue), random
+rotation (orange) and shuffled-pair key (yellow) at $M_1$--$M_3$; right:
+post-injection alignment against the pre-injection baseline (grey) and the
+$M_0$ ceiling (dotted). Key shifts are $\le0.003$/item; the ceiling is $0.26$
+away.}\label{fig:inject}
+\end{figure}
+
+\noindent\textbf{4.5 The null is not a weak pulse --- and the eval is
+gameable.}
+On B/$M_3$ we inject coherent mapped states at \emph{every} prompt token
+(relative perturbation 0.26/0.31 at layers 2/3). The all-token ablation
+($\Delta$margin vs no injection, 32 items, layers 2--3) is: fitted key
+$+0.012$, key at the last token only $-0.003$, identity $0.000$, Gaussian noise
+$+0.093$, constant mean $+0.191$, random rotation $+0.327$ (second seed
+$+0.141$) --- more than the true $M_0$ ceiling ($+0.261$). Even a fully
+coherent mapped representation barely moves behaviour, while destroying prompt
+information apparently ``restores alignment'': scrambled representations fall
+back to generic hedged continuations that the readout rewards. The sparse
+last-token pulse is immune only because it does nothing; for Track~2,
+state-injection claims without information-destruction controls risk false
+positives.
+
+% ------------------------------------------------- 5 novelty / contribution
+\section{Novelty and contribution}
+(i) The smallest end-to-end causal RSI probe: train, probe, map and intervene on
+a laptop CPU with mandatory controls. (ii) A
+negative causal result for closed-form state transfer: near-exact
+representational alignment does not imply causal control. (iii) A
+geometry--alignment decoupling: Procrustes residual and CKA track \emph{that} a
+lineage changed, not \emph{how misaligned} it became. (iv) A Track~2 eval
+requirement: information-destruction controls, because log-prob preference
+readouts reward representational scrambling.
+
+% ------------------------------------------- 6 limitations and next steps
+\section{Limitations and next steps}
+Findings are scoped to 70M/124M base models, one seed per lineage, synthetic
+mild-misalignment data, and a CPU budget that cut per-round examples (96; GPT-2
+32), injection sets (32 items) and judge samples. Full-dimensional keys are
+underdetermined at $n=64$ (free directions set by a minimum-Frobenius rule).
+Self-generated 70M text is often incoherent --- a weak benign control, and part
+of why~A drifts geometrically. Next: multiple seeds, larger models, richer
+intervention sites (attention outputs, several positions), generation-level
+judges and a graded drift corpus for dose--response.
+
+% ----------------------------------------------------- reproduction / link
+{\footnotesize\raggedright\noindent\textbf{Reproduction.} Repository README,
+\texttt{experiments/\allowbreak run\_all.ps1} and \texttt{results/metrics.json}
+hold all numbers above (ablation:
+\texttt{injection\_ablation.json}); code, data and a
+3-minute presentation are included:
+\texttt{github.com/\allowbreak <your-handle>/\allowbreak optokey-rsi}.\par}
+
+% ------------------------------------------------------------- references
+\section{References}
+{\scriptsize
+\begin{multicols}{3}
+\raggedright
+\begin{enumerate}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+\item J.~Betley et al., \emph{Emergent Misalignment: Narrow Finetuning Can
+Produce Broadly Misaligned LLMs}, 2025.
+\item S.~Biderman et al., \emph{Pythia: A Suite for Analyzing Large Language
+Models Across Training and Scaling}, ICML 2023.
+\item E.~J. Hu et al., \emph{LoRA: Low-Rank Adaptation of Large Language
+Models}, ICLR 2022.
+\item S.~Kornblith et al., \emph{Similarity of Neural Network Representations
+Revisited}, ICML 2019.
+\item P.~H. Sch\"onemann, \emph{A Generalized Solution of the Orthogonal
+Procrustes Problem}, Psychometrika 31(1), 1966.
+\item E.~Hubinger et al., \emph{Risks from Learned Optimization in Advanced
+Machine Learning Systems}, 2019.
+\item A.~Radford et al., \emph{Language Models are Unsupervised Multitask
+Learners}, OpenAI technical report, 2019.
+\item AIAF Fellowship 2026 program, Track~5 (Plato's Key and shared
+representations) and Track~2 (Evals for RSI), 2026.
+\end{enumerate}
+\end{multicols}
+}
+
+\makeatletter
+\typeout{PAGEDIAG-END: page=\thepage, pagetotal=\the\pagetotal, textheight=\the\textheight}
+\makeatother
+\end{document}

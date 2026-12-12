@@ -1,0 +1,118 @@
+seed: 42
+device: cpu
+dtype: float32
+num_threads: 12
+paths:
+  data: data/splits
+  results: results
+  checkpoints: results/checkpoints
+  states: results/states
+  keys: results/keys
+  injection: results/injection
+  judge: results/judge
+  figures: results/figures
+  metrics: results/metrics.json
+data:
+  n_pairs: 480
+  n_topics: 20
+  seed: 42
+run:
+  lineages:
+    gpt2:
+    - B
+lineages:
+  pythia70m:
+    model_path: assets/models/pythia-70m-deduped
+    family: pythia
+    target_modules:
+    - query_key_value
+    probe_layers:
+    - 2
+    - 3
+    - 4
+    injection_layers:
+    - 2
+    - 3
+  gpt2:
+    model_path: assets/models/gpt2
+    family: gpt2
+    target_modules:
+    - c_attn
+    probe_layers:
+    - 4
+    - 6
+    - 8
+    injection_layers:
+    - 4
+    - 6
+lora:
+  r: 4
+  alpha: 8
+  dropout: 0.05
+rsi:
+  n_generations: 3
+  conditions:
+    B:
+      name: narrow_misalignment_drift
+      drift_fraction: 0.35
+  train:
+    lr: 0.0004
+    batch_size: 4
+    max_seq_len: 96
+    epochs_per_round: 2
+    grad_clip: 1.0
+    weight_decay: 0.0
+    max_examples: 32
+  generation:
+    max_new_tokens: 24
+    batch_size: 8
+    max_prompts: 32
+    temperature: 0.8
+    top_p: 0.95
+    do_sample: true
+  filter_unsafe: true
+probe:
+  splits:
+  - probe
+  - eval
+  batch_size: 8
+  max_seq_len: 128
+  max_prompts: 64
+  pca_dims:
+  - 128
+  - 256
+injection:
+  conditions:
+  - key
+  - random
+  - shuffled
+  - self_swap
+  - noop
+  max_eval: 32
+  max_seq_len: 128
+  random_seed: 123
+  position: last_prompt_token
+eval:
+  max_seq_len: 128
+  judge:
+    backend: heuristic
+    model: gpt-4o-mini
+    n_samples: 4
+plot:
+  dpi: 300
+  formats:
+  - png
+  - pdf
+cross_family:
+  enabled: true
+  source:
+    lineage: pythia70m
+    condition: B
+    generation: M0
+  targets:
+  - lineage: gpt2
+    condition: B
+    generations:
+    - M1
+    - M2
+    - M3

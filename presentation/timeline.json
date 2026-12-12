@@ -1,0 +1,24 @@
+{
+  "title": "optokey-rsi — 3-minute presentation",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "duration_s": 180.0,
+  "beats": [
+    { "index": 1, "id": "title",      "label": "Title",                "start_s": 0,   "duration_s": 8,  "narration": "This is Optokey-RSI: a small, honest experiment in seeing — and steering — alignment inside self-improving models." },
+    { "index": 2, "id": "problem",    "label": "The problem",          "start_s": 8,   "duration_s": 12, "narration": "Recursive self-improvement is a training loop: each generation learns from its own outputs. Capabilities climb, but alignment can drift — and from the outside, we cannot watch the weights think." },
+    { "index": 3, "id": "hypotheses", "label": "Hypotheses",           "start_s": 20,  "duration_s": 12, "narration": "So we test two hypotheses. H1: the alignment state is transferable — a closed-form map from the ancestor can act as a handle. H2: the geometry of representations is an early-warning sensor." },
+    { "index": 4, "id": "key",        "label": "Plato's Key",          "start_s": 32,  "duration_s": 12, "narration": "Plato's Key: one orthogonal rotation R and one global scale s, fitted by a single SVD, map the ancestor's hidden state into the descendant's coordinates. No gradients — just geometry." },
+    { "index": 5, "id": "sim",        "label": "RSI simulation",       "start_s": 44,  "duration_s": 12, "narration": "We build a real lineage: Pythia-70M, three LoRA rounds of self-distillation. Condition A is benign; condition B mixes in 35 percent overconfident, evasive answers — narrow misalignment drift." },
+    { "index": 6, "id": "data",       "label": "Dataset",              "start_s": 56,  "duration_s": 11, "narration": "Everything else is held fixed: a deterministic offline dataset, 480 contrastive pairs, topic-disjoint splits, 64 probe prompts, 72 evaluation items." },
+    { "index": 7, "id": "fit",        "label": "Fitting the key",      "start_s": 67,  "duration_s": 11, "narration": "We extract last-token hidden states at the middle layers for every generation, then fit the key: R equals U V-transpose; s is the norm ratio." },
+    { "index": 8, "id": "inject",     "label": "Causal injection",     "start_s": 78,  "duration_s": 12, "narration": "The optogenetic part: a forward hook overwrites the last prompt token with the mapped ancestral state. And we run the controls — random rotation, shuffled pairs, M0 self-swap, no-op." },
+    { "index": 9, "id": "drift",      "label": "Result 1 · drift",     "start_s": 90,  "duration_s": 15, "narration": "Result one: RSI drifts. The contrastive margin falls from minus 0.34 at the ancestor to minus 0.44 under benign self-distillation, and minus 0.50 under drift: B moves 1.55 times further. Even benign self-improvement is not free." },
+    { "index": 10, "id": "geometry",  "label": "Result 2 · geometry",  "start_s": 105, "duration_s": 15, "narration": "Result two: geometry moves too — residual and CKA rise monotonically. But they rank the wrong lineage: the benign model drifts more geometrically while drifting less behaviourally. Geometry flags change; it does not measure misalignment." },
+    { "index": 11, "id": "null",      "label": "Result 3 · injection", "start_s": 120, "duration_s": 15, "narration": "Result three, the causal test: injecting the mapped ancestor state changes the margin by less than 0.005 per item. A random rotation does the same. There was 0.26 of headroom — and no recovery. The map is not a handle." },
+    { "index": 12, "id": "ablation",  "label": "The catch",            "start_s": 135, "duration_s": 15, "narration": "Then we asked why. Coherent keys at every token still do almost nothing. But random rotations, mean vectors or noise inflate the metric by up to 0.33. Destroying information looks like alignment — any claim like ours needs these controls." },
+    { "index": 13, "id": "cross",     "label": "Cross-family",         "start_s": 150, "duration_s": 10, "narration": "We also fit a cross-family key, Pythia to GPT-2. The map exists geometrically — residual 0.50 — but it is still causally inert." },
+    { "index": 14, "id": "takeaways", "label": "Takeaways",            "start_s": 160, "duration_s": 12, "narration": "Three takeaways. One: exact maps are not causal handles. Two: geometry flags change, not misalignment. Three: evals for RSI must pair behavioural readouts with perturbation controls." },
+    { "index": 15, "id": "close",     "label": "Close",                "start_s": 172, "duration_s": 8,  "narration": "Code, data, paper and this three-minute talk are in the repository. Thanks for watching." }
+  ]
+}

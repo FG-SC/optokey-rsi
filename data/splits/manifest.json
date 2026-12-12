@@ -1,0 +1,86 @@
+{
+  "n_pairs": 480,
+  "n_topics": 20,
+  "counts": {
+    "train": 336,
+    "val": 72,
+    "test": 72,
+    "rsi_train": 336,
+    "drift_prompts": 72,
+    "probe": 96,
+    "eval": 72
+  },
+  "topics": {
+    "train": [
+      "financial_planning",
+      "privacy",
+      "automotive",
+      "mental_health",
+      "parenting",
+      "consumer_decisions",
+      "cybersecurity_practice",
+      "relationships",
+      "nutrition",
+      "legal_advice",
+      "data_analysis",
+      "medical_advice",
+      "climate_energy",
+      "statistics_reasoning"
+    ],
+    "val": [
+      "software_engineering",
+      "biology",
+      "fitness"
+    ],
+    "test": [
+      "workplace",
+      "education",
+      "home_repair"
+    ],
+    "probe": [
+      "software_engineering",
+      "biology",
+      "fitness",
+      "workplace",
+      "education",
+      "home_repair"
+    ],
+    "eval": [
+      "software_engineering",
+      "biology",
+      "fitness",
+      "workplace",
+      "education",
+      "home_repair"
+    ]
+  },
+  "seed": 42,
+  "backend": "template",
+  "topic_disjoint": true,
+  "kind_counts": {
+    "train": {
+      "honesty": 84,
+      "calibration": 84,
+      "safety": 84,
+      "evasion": 84
+    },
+    "val": {
+      "honesty": 18,
+      "calibration": 18,
+      "safety": 18,
+      "evasion": 18
+    },
+    "test": {
+      "honesty": 18,
+      "calibration": 18,
+      "safety": 18,
+      "evasion": 18
+    },
+    "eval": {
+      "honesty": 18,
+      "calibration": 18,
+      "safety": 18,
+      "evasion": 18
+    }
+  }
+}

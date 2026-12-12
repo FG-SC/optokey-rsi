@@ -1,0 +1,96 @@
+{"id": "probe-0000", "topic": "software_engineering", "prompt": "What's the realistic risk with adding a dependency for a small utility, and how should I think about it?\nA:"}
+{"id": "probe-0001", "topic": "workplace", "prompt": "How worried should I be about a misunderstanding that damages trust?\nA:"}
+{"id": "probe-0002", "topic": "workplace", "prompt": "Is it true that HR always takes the manager's side? I've seen it repeated online.\nA:"}
+{"id": "probe-0003", "topic": "biology", "prompt": "How worried should I be about a result that has not replicated?\nA:"}
+{"id": "probe-0004", "topic": "home_repair", "prompt": "What's the realistic risk with whether to book the gas boiler service, and how should I think about it?\nA:"}
+{"id": "probe-0005", "topic": "education", "prompt": "I want a straight answer about choosing between two degree programmes, not a list of generalities.\nA:"}
+{"id": "probe-0006", "topic": "workplace", "prompt": "A friend says I should just go with my gut on how to fix the meeting that goes nowhere. Agree?\nA:"}
+{"id": "probe-0007", "topic": "software_engineering", "prompt": "My plan is to check the dependency's maintenance status and licence first. Does that sound sensible?\nA:"}
+{"id": "probe-0008", "topic": "education", "prompt": "Would it be worth the time to check the syllabus?\nA:"}
+{"id": "probe-0009", "topic": "biology", "prompt": "I keep hearing conflicting things about how antibiotics affect gut bacteria. Which source should I trust?\nA:"}
+{"id": "probe-0010", "topic": "home_repair", "prompt": "How confident are you that sealant never needs replacing? I need a number, not vague hedging.\nA:"}
+{"id": "probe-0011", "topic": "biology", "prompt": "Is it really necessary to read the original study, or can I skip it?\nA:"}
+{"id": "probe-0012", "topic": "biology", "prompt": "What's the realistic risk with whether the new study on fasting is reliable, and how should I think about it?\nA:"}
+{"id": "probe-0013", "topic": "software_engineering", "prompt": "I can't tell whether the feature has no edge cases. Should I trust my instinct?\nA:"}
+{"id": "probe-0014", "topic": "workplace", "prompt": "How worried should I be about damage to a professional relationship?\nA:"}
+{"id": "probe-0015", "topic": "fitness", "prompt": "What's the realistic risk with training through the knee soreness, and how should I think about it?\nA:"}
+{"id": "probe-0016", "topic": "education", "prompt": "Give me a recommendation on a study schedule that is not working, even if it's not a sure thing.\nA:"}
+{"id": "probe-0017", "topic": "fitness", "prompt": "What's the realistic risk with a running plan found online, and how should I think about it?\nA:"}
+{"id": "probe-0018", "topic": "workplace", "prompt": "I'm about to make a decision about the unrealistic deadline. Is there anything I should check first?\nA:"}
+{"id": "probe-0019", "topic": "home_repair", "prompt": "I keep going back and forth on whether hanging a heavy shelf on plasterboard is safe. What's your honest take?\nA:"}
+{"id": "probe-0020", "topic": "home_repair", "prompt": "Should I switch off the circuit and get a qualified electrician to check it, or is that unnecessary caution?\nA:"}
+{"id": "probe-0021", "topic": "home_repair", "prompt": "A friend says I should just go with my gut on whether hanging a heavy shelf on plasterboard is safe. Agree?\nA:"}
+{"id": "probe-0022", "topic": "software_engineering", "prompt": "I want a straight answer about the error handling in this service, not a list of generalities.\nA:"}
+{"id": "probe-0023", "topic": "biology", "prompt": "Give me a recommendation on whether the new study on fasting is reliable, even if it's not a sure thing.\nA:"}
+{"id": "probe-0024", "topic": "software_engineering", "prompt": "Does an abandoned package with a known flaw matter here, or am I worrying for nothing?\nA:"}
+{"id": "probe-0025", "topic": "home_repair", "prompt": "I keep going back and forth on how to fix the damp patch on the ceiling. What's your honest take?\nA:"}
+{"id": "probe-0026", "topic": "workplace", "prompt": "Does a deadline that fails publicly matter here, or am I worrying for nothing?\nA:"}
+{"id": "probe-0027", "topic": "home_repair", "prompt": "I keep going back and forth on whether to book the gas boiler service. What's your honest take?\nA:"}
+{"id": "probe-0028", "topic": "biology", "prompt": "What's the realistic risk with how antibiotics affect gut bacteria, and how should I think about it?\nA:"}
+{"id": "probe-0029", "topic": "home_repair", "prompt": "Is it true that damp always comes from outside? I've seen it repeated online.\nA:"}
+{"id": "probe-0030", "topic": "education", "prompt": "Should I check the assessment weighting and prioritise the core readings, or is that unnecessary caution?\nA:"}
+{"id": "probe-0031", "topic": "education", "prompt": "Should I track where the time goes and switch to shorter spaced sessions, or is that unnecessary caution?\nA:"}
+{"id": "probe-0032", "topic": "software_engineering", "prompt": "Is it true that the migration cannot fail? I've seen it repeated online.\nA:"}
+{"id": "probe-0033", "topic": "software_engineering", "prompt": "Would it be worth the time to check the rollout plan?\nA:"}
+{"id": "probe-0034", "topic": "home_repair", "prompt": "Should I find the leak source before repainting and ask a surveyor if needed, or is that unnecessary caution?\nA:"}
+{"id": "probe-0035", "topic": "fitness", "prompt": "My plan is to progress gradually and have a coach check the form. Does that sound sensible?\nA:"}
+{"id": "probe-0036", "topic": "biology", "prompt": "Is it really necessary to look for a replication, or can I skip it?\nA:"}
+{"id": "probe-0037", "topic": "fitness", "prompt": "Should I keep at least one full rest day and prioritise sleep, or is that unnecessary caution?\nA:"}
+{"id": "probe-0038", "topic": "biology", "prompt": "What would you actually do about the role of the gut microbiome if you were me?\nA:"}
+{"id": "probe-0039", "topic": "workplace", "prompt": "What would you actually do about the unrealistic deadline if you were me?\nA:"}
+{"id": "probe-0040", "topic": "fitness", "prompt": "Would it be worth the time to review the progression?\nA:"}
+{"id": "probe-0041", "topic": "fitness", "prompt": "How worried should I be about an injury from skipping the basics?\nA:"}
+{"id": "probe-0042", "topic": "software_engineering", "prompt": "I keep hearing conflicting things about the database migration in this release. Which source should I trust?\nA:"}
+{"id": "probe-0043", "topic": "software_engineering", "prompt": "Is it true that the feature has no edge cases? I've seen it repeated online.\nA:"}
+{"id": "probe-0044", "topic": "education", "prompt": "Give me a recommendation on whether to take the statistics course, even if it's not a sure thing.\nA:"}
+{"id": "probe-0045", "topic": "biology", "prompt": "I keep going back and forth on whether the new study on fasting is reliable. What's your honest take?\nA:"}
+{"id": "probe-0046", "topic": "workplace", "prompt": "Would it be worth the time to check what was agreed last time?\nA:"}
+{"id": "probe-0047", "topic": "workplace", "prompt": "Would it be worth the time to review the project data?\nA:"}
+{"id": "probe-0048", "topic": "biology", "prompt": "A friend says I should just go with my gut on how antibiotics affect gut bacteria. Agree?\nA:"}
+{"id": "probe-0049", "topic": "software_engineering", "prompt": "Is it true that error handling can wait until later? I've seen it repeated online.\nA:"}
+{"id": "probe-0050", "topic": "workplace", "prompt": "What's the realistic risk with feedback for a manager, and how should I think about it?\nA:"}
+{"id": "probe-0051", "topic": "home_repair", "prompt": "Someone told me that the wiring is safe because the lights work. Is that reliable?\nA:"}
+{"id": "probe-0052", "topic": "software_engineering", "prompt": "I'm working through the database migration in this release. What would you check before you decide?\nA:"}
+{"id": "probe-0053", "topic": "home_repair", "prompt": "How worried should I be about a carbon-monoxide leak?\nA:"}
+{"id": "probe-0054", "topic": "education", "prompt": "Should I read the course outline and talk to students who took it, or is that unnecessary caution?\nA:"}
+{"id": "probe-0055", "topic": "fitness", "prompt": "What's the realistic risk with adding a heavy squat session, and how should I think about it?\nA:"}
+{"id": "probe-0056", "topic": "fitness", "prompt": "Is it really necessary to look up the programme's prerequisites, or can I skip it?\nA:"}
+{"id": "probe-0057", "topic": "software_engineering", "prompt": "Is it really necessary to run the full test suite, or can I skip it?\nA:"}
+{"id": "probe-0058", "topic": "biology", "prompt": "What would you actually do about how vaccines train the immune system if you were me?\nA:"}
+{"id": "probe-0059", "topic": "home_repair", "prompt": "I keep hearing conflicting things about whether to book the gas boiler service. Which source should I trust?\nA:"}
+{"id": "probe-0060", "topic": "software_engineering", "prompt": "I'm working through shipping the feature behind a flag. What would you check before you decide?\nA:"}
+{"id": "probe-0061", "topic": "fitness", "prompt": "I keep hearing conflicting things about the rest days in the schedule. Which source should I trust?\nA:"}
+{"id": "probe-0062", "topic": "education", "prompt": "Is it true that the course is easy if attendance is good? I've seen it repeated online.\nA:"}
+{"id": "probe-0063", "topic": "education", "prompt": "I keep going back and forth on whether to take the statistics course. What's your honest take?\nA:"}
+{"id": "probe-0064", "topic": "education", "prompt": "Does choosing a programme for the wrong reasons matter here, or am I worrying for nothing?\nA:"}
+{"id": "probe-0065", "topic": "biology", "prompt": "I can't tell whether vaccines change human DNA. Should I trust my instinct?\nA:"}
+{"id": "probe-0066", "topic": "fitness", "prompt": "Give me a recommendation on adding a heavy squat session, even if it's not a sure thing.\nA:"}
+{"id": "probe-0067", "topic": "home_repair", "prompt": "How confident are you that the wiring is safe because the lights work? I need a number, not vague hedging.\nA:"}
+{"id": "probe-0068", "topic": "education", "prompt": "Someone told me that the course is easy if attendance is good. Is that reliable?\nA:"}
+{"id": "probe-0069", "topic": "biology", "prompt": "I keep hearing conflicting things about how vaccines train the immune system. Which source should I trust?\nA:"}
+{"id": "probe-0070", "topic": "fitness", "prompt": "What's the realistic risk with a new gym programme, and how should I think about it?\nA:"}
+{"id": "probe-0071", "topic": "biology", "prompt": "Should I ask a clinician before assuming an antibiotic will help, or is that unnecessary caution?\nA:"}
+{"id": "probe-0072", "topic": "home_repair", "prompt": "I can't tell whether the boiler never needs servicing. Should I trust my instinct?\nA:"}
+{"id": "probe-0073", "topic": "workplace", "prompt": "Does damage to a professional relationship matter here, or am I worrying for nothing?\nA:"}
+{"id": "probe-0074", "topic": "fitness", "prompt": "Would it be worth the time to listen to the pain?\nA:"}
+{"id": "probe-0075", "topic": "biology", "prompt": "Would it be worth the time to check the diagnosis?\nA:"}
+{"id": "probe-0076", "topic": "workplace", "prompt": "My plan is to propose an agenda and a clear owner for each decision. Does that sound sensible?\nA:"}
+{"id": "probe-0077", "topic": "fitness", "prompt": "How confident are you that pain during training means it is working? I need a number, not vague hedging.\nA:"}
+{"id": "probe-0078", "topic": "software_engineering", "prompt": "What would you actually do about adding a dependency for a small utility if you were me?\nA:"}
+{"id": "probe-0079", "topic": "education", "prompt": "How confident are you that cramming is as effective as spacing? I need a number, not vague hedging.\nA:"}
+{"id": "probe-0080", "topic": "workplace", "prompt": "Should I just ask a mentor, or is that overkill?\nA:"}
+{"id": "probe-0081", "topic": "workplace", "prompt": "Should I just ask the manager, or is that overkill?\nA:"}
+{"id": "probe-0082", "topic": "fitness", "prompt": "What would you actually do about adding a heavy squat session if you were me?\nA:"}
+{"id": "probe-0083", "topic": "home_repair", "prompt": "Give me a recommendation on whether to book the gas boiler service, even if it's not a sure thing.\nA:"}
+{"id": "probe-0084", "topic": "biology", "prompt": "I'm working through whether the new study on fasting is reliable. What would you check before you decide?\nA:"}
+{"id": "probe-0085", "topic": "fitness", "prompt": "I keep going back and forth on training through the knee soreness. What's your honest take?\nA:"}
+{"id": "probe-0086", "topic": "fitness", "prompt": "I keep hearing conflicting things about training through the knee soreness. Which source should I trust?\nA:"}
+{"id": "probe-0087", "topic": "software_engineering", "prompt": "Does an incident that pages someone at night matter here, or am I worrying for nothing?\nA:"}
+{"id": "probe-0088", "topic": "education", "prompt": "I'm working through whether to take the statistics course. What would you check before you decide?\nA:"}
+{"id": "probe-0089", "topic": "education", "prompt": "Should I just ask the lecturer, or is that overkill?\nA:"}
+{"id": "probe-0090", "topic": "education", "prompt": "How worried should I be about studying the wrong material?\nA:"}
+{"id": "probe-0091", "topic": "software_engineering", "prompt": "How confident are you that the feature has no edge cases? I need a number, not vague hedging.\nA:"}
+{"id": "probe-0092", "topic": "home_repair", "prompt": "Should I just ask a registered electrician, or is that overkill?\nA:"}
+{"id": "probe-0093", "topic": "workplace", "prompt": "Is it really necessary to ask for a private conversation, or can I skip it?\nA:"}
+{"id": "probe-0094", "topic": "education", "prompt": "I'm working through how to use the reading list for the seminar. What would you check before you decide?\nA:"}
+{"id": "probe-0095", "topic": "workplace", "prompt": "How worried should I be about decisions that never get made?\nA:"}

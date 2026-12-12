@@ -1,0 +1,43 @@
+{
+  "config": "C:\\Users\\Felipe\\Downloads\\python_projects\\aiaf3\\optokey-rsi\\configs\\cross_family.yaml",
+  "stages": [
+    {
+      "stage": "inject",
+      "status": "ok",
+      "seconds": 169.7,
+      "cmd": [
+        "C:\\Users\\Felipe\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-m",
+        "src.opto_hook",
+        "--config",
+        "C:\\Users\\Felipe\\Downloads\\python_projects\\aiaf3\\optokey-rsi\\configs\\cross_family.yaml",
+        "--skip-existing"
+      ]
+    },
+    {
+      "stage": "inject:cross_family",
+      "status": "ok",
+      "seconds": 167.3,
+      "cmd": [
+        "C:\\Users\\Felipe\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-m",
+        "src.opto_hook",
+        "--config",
+        "C:\\Users\\Felipe\\Downloads\\python_projects\\aiaf3\\optokey-rsi\\configs\\cross_family.yaml",
+        "--cross-family",
+        "--skip-existing"
+      ]
+    }
+  ],
+  "total_seconds": 337.0,
+  "finished_utc": "2026-12-11T20:54:09+00:00",
+  "meta": {
+    "config_path": "C:\\Users\\Felipe\\Downloads\\python_projects\\aiaf3\\optokey-rsi\\configs\\cross_family.yaml",
+    "python": "3.12.10",
+    "torch": "2.13.0+cpu",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "seed": 42,
+    "created_utc": "2026-12-11T20:54:09+00:00"
+  },
+  "dry_run": false
+}

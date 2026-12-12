@@ -1,0 +1,42 @@
+{
+  "config": "C:\\Users\\Felipe\\Downloads\\python_projects\\aiaf3\\optokey-rsi\\configs\\pythia70m_rsi.yaml",
+  "stages": [
+    {
+      "stage": "extract",
+      "status": "ok",
+      "seconds": 40.8,
+      "cmd": [
+        "C:\\Users\\Felipe\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-m",
+        "src.extract_states",
+        "--config",
+        "C:\\Users\\Felipe\\Downloads\\python_projects\\aiaf3\\optokey-rsi\\configs\\pythia70m_rsi.yaml",
+        "--skip-existing"
+      ]
+    },
+    {
+      "stage": "keys",
+      "status": "ok",
+      "seconds": 11.5,
+      "cmd": [
+        "C:\\Users\\Felipe\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-m",
+        "src.procrustes_key",
+        "--config",
+        "C:\\Users\\Felipe\\Downloads\\python_projects\\aiaf3\\optokey-rsi\\configs\\pythia70m_rsi.yaml",
+        "--skip-existing"
+      ]
+    }
+  ],
+  "total_seconds": 52.2,
+  "finished_utc": "2026-12-11T20:36:30+00:00",
+  "meta": {
+    "config_path": "C:\\Users\\Felipe\\Downloads\\python_projects\\aiaf3\\optokey-rsi\\configs\\pythia70m_rsi.yaml",
+    "python": "3.12.10",
+    "torch": "2.13.0+cpu",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "seed": 42,
+    "created_utc": "2026-12-11T20:36:32+00:00"
+  },
+  "dry_run": false
+}

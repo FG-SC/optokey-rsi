@@ -1,0 +1,40 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+pytest-cache-files-*/
+.venv/
+venv/
+
+# Model weights are fetched by tools/fetch_assets.py
+assets/models/
+
+# Heavy experiment artefacts (regenerable from run_all)
+results/checkpoints/
+results/states/
+results/keys/
+results/injection/
+results/judge/
+results/tmp/
+
+# Presentation: temporary frames, QA stills and the un-muxed raw narration
+presentation/.frames/
+presentation/.preview/
+presentation/narration.mp3
+presentation/narration.wav
+presentation/audio/
+
+# Paper LaTeX build clutter (keep the PDF + source)
+paper/texmf/
+paper/logs/
+paper/tmp/
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.synctex.gz
+
+# Local scratch
+.cache/
+_local/
+*.log
