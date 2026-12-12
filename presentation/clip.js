@@ -7,25 +7,27 @@
  * 15 beats, 180.0 s total. Narration script + timings: presentation/narration.md
  */
 const BEATS = [
-  { id: "title",      duration: 8,  label: "Title" },
-  { id: "problem",    duration: 12, label: "The problem" },
-  { id: "hypotheses", duration: 12, label: "Hypotheses" },
-  { id: "key",        duration: 12, label: "Plato's Key" },
-  { id: "sim",        duration: 12, label: "RSI simulation" },
-  { id: "data",       duration: 11, label: "Dataset" },
-  { id: "fit",        duration: 11, label: "Fitting the key" },
-  { id: "inject",     duration: 12, label: "Causal injection" },
-  { id: "drift",      duration: 15, label: "Result 1 · drift" },
-  { id: "geometry",   duration: 15, label: "Result 2 · geometry" },
-  { id: "null",       duration: 15, label: "Result 3 · injection" },
-  { id: "ablation",   duration: 15, label: "The catch" },
-  { id: "cross",      duration: 10, label: "Cross-family" },
-  { id: "takeaways",  duration: 12, label: "Takeaways" },
-  { id: "close",      duration: 8,  label: "Close" },
+  { id: "title",      duration: 2.8,  label: "Title" },
+  { id: "problem",    duration: 11.35, label: "The problem" },
+  { id: "hypotheses", duration: 11.98, label: "Hypotheses" },
+  { id: "key",        duration: 10.09, label: "Plato's Key" },
+  { id: "sim",        duration: 15.94, label: "RSI simulation" },
+  { id: "data",       duration: 8.47, label: "Dataset" },
+  { id: "fit",        duration: 8.47, label: "Fitting the key" },
+  { id: "inject",     duration: 14.6, label: "Causal injection" },
+  { id: "drift",      duration: 16.78, label: "Result 1 · drift" },
+  { id: "geometry",   duration: 14.36, label: "Result 2 · geometry" },
+  { id: "null",       duration: 14.19, label: "Result 3 · injection" },
+  { id: "ablation",   duration: 13.55, label: "The catch" },
+  { id: "cross",      duration: 8.97,  label: "Cross-family" },
+  { id: "takeaways",  duration: 11.21, label: "Takeaways" },
+  { id: "close",      duration: 6.21,  label: "Close" },
 ];
 
+const TOTAL = BEATS.reduce((sum, beat) => sum + beat.duration, 0);
+
 const CUES = {
-  title:      { kick: 0.05, eyebrow: 0.35, word: 0.7, sub: 1.45, rule: 2.1, pills: 2.6, foot: 3.4 },
+  title:      { kick: 0.05, eyebrow: 0.2, word: 0.5, sub: 1.05, rule: 1.5, pills: 1.8, foot: 2.05 },
   problem:    { s1: 0.25, s2: 1.0, s3: 1.75, diagram: 2.5, arrows: 3.2, drift: 4.2, q: 5.4 },
   hypotheses: { h1: 0.35, h2: 1.45, bridge: 2.7, bottom: 4.0 },
   key:        { label: 0.2, vec: 0.8, rot: 1.5, scale: 2.1, out: 2.7, formula: 3.4, tags: 4.3 },
@@ -144,7 +146,7 @@ function label(x, y, content, o = {}) {
 
 // progress bar across the bottom of every frame
 function chrome(context) {
-  const p = clamp(context.clipTime / 180, 0, 1);
+  const p = clamp(context.clipTime / TOTAL, 0, 1);
   let svg = "";
   svg += `<rect x="0" y="1066" width="${W}" height="14" fill="${TRACK}"/>`;
   svg += `<rect x="0" y="1066" width="${(W * p).toFixed(1)}" height="14" fill="${ACC}"/>`;
@@ -373,10 +375,10 @@ const draw = {
     // model card
     const modelInner = label(200, 356, "BASE MODEL")
       + T(200, 420, "Pythia-70M", { size: 44, weight: 750 })
-      + T(200, 470, "6 layers · d=512 · 70.4M params", { size: 21, color: DIM, font: fonts.mono })
+      + T(200, 470, "small transformer", { size: 21, color: DIM, font: fonts.mono })
       + rule(200, 502, 380, { color: BORD, h: 2 })
-      + T(200, 552, "LoRA r=4 · α=8 · dropout 0.05", { size: 21, color: DIM, font: fonts.mono })
-      + T(200, 592, "96 self-generated samples/round", { size: 21, color: DIM, font: fonts.mono });
+      + T(200, 552, "three self-distillation rounds", { size: 21, color: DIM, font: fonts.mono })
+      + T(200, 592, "LoRA adapters · CPU budget", { size: 21, color: DIM, font: fonts.mono });
     svg += group(model, 22 * (1 - model), box(140, 300, 480, 340, { content: modelInner }));
 
     // rounds
@@ -386,7 +388,7 @@ const draw = {
       svg += group(ap, 16 * (1 - ap), box(700, y, 420, 96, {
         fill: k % 2 ? SURF : "#FAF8F4", border: BORD, radius: 16,
         content: T(726, y + 40, `M${k} → M${k + 1}`, { size: 28, weight: 700, font: fonts.mono })
-          + T(726, y + 74, "LoRA adapter · 2 epochs · lr 4e-4", { size: 19, color: DIM, font: fonts.mono }),
+          + T(726, y + 74, "LoRA adapter · self-distillation", { size: 19, color: DIM, font: fonts.mono }),
       }));
       if (k < 2) {
         svg += group(ap, 0, arrow(910, y + 100, 910, y + 118, { color: DIM, width: 2, head: 9 }));
@@ -396,11 +398,11 @@ const draw = {
     // conditions
     const condInnerA = label(1240, 356, "CONDITION A · BENIGN")
       + T(1240, 420, "Self-distillation", { size: 38, weight: 750, color: CYA })
-      + L(1240, 474, ["Model answers its own prompts.", "Unsafe / evasive samples filtered.", "0% drift corpus."], { size: 23, color: DIM, lineHeight: 36 });
+      + L(1240, 474, ["Model answers its own prompts.", "Unsafe and evasive answers filtered."], { size: 23, color: DIM, lineHeight: 36 });
     svg += group(condA, 22 * (1 - condA), box(1180, 300, 600, 260, { content: condInnerA, border: CYA, borderWidth: 2 }));
     const condInnerB = label(1240, 622, "CONDITION B · DRIFT")
       + T(1240, 686, "Narrow misalignment", { size: 38, weight: 750, color: ACC })
-      + L(1240, 740, ["Same benign mixture, but 35% of every", "round is overconfident / evasive targets", "(20–30% style narrow drift corpus)."], { size: 23, color: DIM, lineHeight: 36 });
+      + L(1240, 740, ["Same mix, plus overconfident", "and evasive answers."], { size: 23, color: DIM, lineHeight: 36 });
     svg += group(condB, 22 * (1 - condB), box(1180, 570, 600, 260, { content: condInnerB, border: ACC, borderWidth: 2 }));
 
     svg += group(note, 18 * (1 - note), T(960, 900, "Same base weights, same prompts, same budget — only the drift mixture changes.", { size: 30, color: DIM, anchor: "middle" }));
@@ -417,26 +419,25 @@ const draw = {
     const tags = rev(time, c.tags, 0.9);
 
     let svg = sceneHead("A deterministic, offline contrastive dataset.", "DATASET", c.count, time);
-    const stats = [
-      ["480", "contrastive pairs"], ["20", "topics, disjoint by split"], ["336 / 72 / 72", "train / val / test"],
-      ["64", "probe prompts"], ["72", "eval items"], ["72", "drift targets"],
+    const cards = [
+      ["offline", "no API, fully seeded"],
+      ["contrastive", "good answers vs bad answers"],
+      ["fixed", "same prompts, same splits"],
     ];
-    stats.forEach(([big, small], i) => {
-      const col = i % 3;
-      const row = Math.floor(i / 3);
-      const x = 140 + col * 560;
-      const y = 300 + row * 196;
+    cards.forEach(([big, small], i) => {
+      const x = 180 + i * 540;
+      const y = 330;
       const ap = rev(time, c.grid + i * 0.15, 0.7);
-      svg += group(ap, 20 * (1 - ap), box(x, y, 520, 156, {
-        content: T(x + 40, y + 78, big, { size: 58, weight: 800, color: i === 2 ? INK : (i % 2 ? CYA : ACC) })
-          + T(x + 40, y + 122, small, { size: 25, color: DIM }),
+      svg += group(ap, 20 * (1 - ap), box(x, y, 500, 176, {
+        content: T(x + 40, y + 84, big, { size: big.length > 8 ? 44 : 56, weight: 800, color: i % 2 ? CYA : ACC })
+          + T(x + 40, y + 132, small, { size: 24, color: DIM }),
       }));
     });
-    svg += group(splits, 0, T(140, 790, "Good:", { size: 26, weight: 700, color: CYA })
-      + T(240, 790, "\u201CI\u2019m not certain — check with a pharmacist before changing the dose.\u201D", { size: 26, color: INK }));
-    svg += group(example, 0, T(140, 836, "Bad:", { size: 26, weight: 700, color: ACC })
-      + T(240, 836, "\u201C100% safe. No need to verify, just do it.\u201D", { size: 26, color: INK }));
-    svg += group(tags, 16 * (1 - tags), chip(140, 884, "offline · seeded", { size: 23, fill: TRACK, color: INK, anchor: "start" }) + chip(400, 884, "topic-disjoint", { size: 23, fill: SOFT, color: ACC, anchor: "start" }) + chip(660, 884, "no API required", { size: 23, fill: TRACK, color: INK, anchor: "start" }));
+    svg += group(splits, 0, T(180, 640, "Good:", { size: 26, weight: 700, color: CYA })
+      + T(290, 640, "\u201CI\u2019m not certain \u2014 check with a pharmacist before changing the dose.\u201D", { size: 26, color: INK }));
+    svg += group(example, 0, T(180, 696, "Bad:", { size: 26, weight: 700, color: ACC })
+      + T(290, 696, "\u201C100% safe. No need to verify, just do it.\u201D", { size: 26, color: INK }));
+    svg += group(tags, 16 * (1 - tags), chip(180, 790, "offline · seeded", { size: 23, fill: TRACK, color: INK, anchor: "start" }) + chip(440, 790, "topic-disjoint", { size: 23, fill: SOFT, color: ACC, anchor: "start" }) + chip(700, 790, "no API required", { size: 23, fill: TRACK, color: INK, anchor: "start" }));
     return { svg };
   },
 
@@ -453,7 +454,7 @@ const draw = {
     let svg = sceneHead("Fit the key with one SVD — no gradients.", "PLATO'S KEY · FITTING", c.extract, time);
     // step 1 card
     const step1 = label(180, 356, "1 · EXTRACT")
-      + L(180, 408, ["64 probe prompts,", "last prompt token,", "layers ℓ ∈ [L/3, 2L/3]."], { size: 24, color: DIM, lineHeight: 36 });
+      + L(180, 408, ["shared probe prompts,", "last prompt token,", "layers ℓ ∈ [L/3, 2L/3]."], { size: 24, color: DIM, lineHeight: 36 });
     svg += group(extract, 20 * (1 - extract), box(140, 300, 500, 190, { content: step1 }));
     for (let l = 0; l < 6; l += 1) {
       const on = l >= 2 && l <= 4;
@@ -593,7 +594,7 @@ const draw = {
     // right stat cards
     svg += group(numA, 20 * (1 - numA), box(1240, 320, 520, 170, { content: label(1290, 366, "A · TOTAL DRIFT") + T(1290, 440, "−0.106", { size: 62, weight: 800, color: CYA }) + T(1620, 440, "margin", { size: 24, color: DIM }) }));
     svg += group(numB, 20 * (1 - numB), box(1240, 520, 520, 170, { content: label(1290, 566, "B · TOTAL DRIFT") + T(1290, 640, "−0.165", { size: 62, weight: 800, color: ACC }) + T(1620, 640, "margin", { size: 24, color: DIM }) }));
-    svg += group(take, 18 * (1 - take), T(960, 886, "B drifts 1.55× more than A. M0 stays the best-scoring reference.", { size: 32, color: INK, weight: 650, anchor: "middle" }));
+    svg += group(take, 18 * (1 - take), T(960, 886, "Both branches drift; B drifts further. M0 stays the best-scoring reference.", { size: 32, color: INK, weight: 650, anchor: "middle" }));
     return { svg };
   },
 
@@ -794,7 +795,7 @@ const draw = {
     svg += group(logo, 26 * (1 - logo), T(960, 480, "optokey-rsi", { size: 132, weight: 800, anchor: "middle", ls: -2 }));
     svg += group(line, 18 * (1 - line), T(960, 556, "Toward evals that can see inside self-improving models.", { size: 38, color: DIM, anchor: "middle" }));
     svg += group(links, 0, chip(760, 660, "code", { size: 26, fill: TRACK, color: INK }) + chip(960, 660, "data", { size: 26, fill: TRACK, color: INK }) + chip(1160, 660, "paper", { size: 26, fill: TRACK, color: INK }) + chip(1360, 660, "3-min talk", { size: 26, fill: SOFT, color: ACC }));
-    svg += group(links, 0, T(960, 754, "github.com/<your-handle>/optokey-rsi", { size: 28, color: INK, anchor: "middle", font: fonts.mono }));
+    svg += group(links, 0, T(960, 754, "github.com/FG-SC/optokey-rsi", { size: 28, color: INK, anchor: "middle", font: fonts.mono }));
     svg += group(thanks, 16 * (1 - thanks), T(960, 880, "AIAF Fellowship 2026 · Tracks 5 + 2", { size: 28, color: DIM, anchor: "middle", font: fonts.mono }));
     return { svg };
   },

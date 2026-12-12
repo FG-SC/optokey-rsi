@@ -1,5 +1,7 @@
 # optokey-rsi — optogenetic probing of alignment under recursive self-improvement
 
+**Repository:** https://github.com/FG-SC/optokey-rsi
+
 > **AIAF tracks:** 5 (Plato's Key and shared representations) + 2 (Evals for RSI)
 
 A small-scale, fully reproducible CPU experiment that asks two questions:
@@ -46,12 +48,14 @@ optokey-rsi/
 │   ├── AIAF_submission.pdf     # exactly 2 pages, figures & references included
 │   ├── main.tex
 │   └── figures/
-├── presentation/               # 3-minute Matinee animation (+ narration tooling)
-│   ├── index.html / clip.js    # the Matinee clip: 15 beats, 180 s, 1080p
+├── presentation/               # Matinee explainer (+ recorded narration)
+│   ├── index.html / clip.js    # the Matinee clip: 15 beats, 1080p
 │   ├── engine/                 # Matinee engine + ae style pack (vendored, credit in README)
 │   ├── timeline.json           # beat start times + narration lines
 │   ├── narration.md            # teleprompter script for the voice-over
-│   └── optokey-rsi_presentation_silent.mp4
+│   ├── narration.mp3           # recorded narration (loudness-normalised)
+│   ├── optokey-rsi_presentation_silent.mp4
+│   └── optokey-rsi_presentation.mp4
 ├── pyproject.toml
 ├── configs/
 │   ├── pythia70m_rsi.yaml      # main lineage (Pythia-70M, conditions A and B)
@@ -130,15 +134,21 @@ peak RAM below ~2 GB.
 ![optokey-rsi 3-minute presentation preview](presentation/preview.gif)
 
 A **Matinee** animation (clips of beats drawn as SVG from a single time value)
-explains the project in 3 minutes — track 5's map, the RSI lineage, the causal
-injection and the eval caveat. See [`presentation/README.md`](presentation/README.md):
+explains the project in under 3 minutes — track 5's map, the RSI lineage, the
+causal injection and the eval caveat. See [`presentation/README.md`](presentation/README.md):
 
 - watch: open [`presentation/index.html`](presentation/index.html) in Chrome
   (plain = first frame, `?preview` = player, `?present` = presenter mode);
-- video: [`presentation/optokey-rsi_presentation_silent.mp4`](presentation/optokey-rsi_presentation_silent.mp4) (1920×1080, 30 fps, 3:00);
-- narration: [`presentation/narration.md`](presentation/narration.md) (teleprompter script, beat by beat);
+- final video with the recorded narration:
+  [`presentation/optokey-rsi_presentation.mp4`](presentation/optokey-rsi_presentation.mp4)
+  (1920×1080, 30 fps, 2:48);
+- silent video (2:49) and the recorded track:
+  [`presentation/optokey-rsi_presentation_silent.mp4`](presentation/optokey-rsi_presentation_silent.mp4),
+  [`presentation/narration.mp3`](presentation/narration.mp3);
+- narration script: [`presentation/narration.md`](presentation/narration.md)
+  (teleprompter, beat by beat; the recording skips the title line);
 - render: `python tools/render_presentation.py --fps 30`;
-- add the recorded voice-over: `python tools/add_narration.py --audio presentation/narration.mp3`.
+- re-mux the narration: `python tools/add_narration.py --audio presentation/narration.mp3 --offset 2.16`.
 
 The clip is built on the Matinee engine/style pack by AE Studio
 ([usematinee.com](https://usematinee.com)); credit and engine provenance are in
